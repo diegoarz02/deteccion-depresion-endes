@@ -271,6 +271,11 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .recurso h4 { margin: 8px 0 6px; font-size: 1rem; color: var(--azul-900); }
 .recurso p { font-size: .89rem; margin: 0 0 8px; color: var(--texto-suave); }
 .recurso .meta { font-size: .8rem; color: var(--teal-700); font-weight: 600; }
+.recurso .enlace-recurso {
+  display: inline-block; margin-top: 2px; font-size: .84rem; font-weight: 600;
+  color: var(--teal-700); text-decoration: none; border-bottom: 1px solid currentColor;
+}
+.recurso .enlace-recurso:hover { color: var(--azul-900); }
 
 .aviso-legal {
   background: var(--alerta-fondo); border: 1px solid color-mix(in srgb, var(--alerta) 35%, transparent);

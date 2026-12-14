@@ -2740,6 +2740,8 @@ def pagina_cierre() -> str:
     meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
              "septiembre", "octubre", "noviembre", "diciembre"]
     verificado = f"{int(dia)} de {meses[int(mes) - 1]} de {anio}"
+    a2, m2, d2 = catalogo["_enlaces_comprobados_el"].split("-")
+    enlaces_ok = f"{int(d2)} de {meses[int(m2) - 1]} de {a2}"
 
     tarjetas = ""
     for r in catalogo["recursos"]:
@@ -2749,11 +2751,14 @@ def pagina_cierre() -> str:
             meta.append("Gratuito")
         if r.get("horario"):
             meta.append(r["horario"])
+        enlace = (f'<a class="enlace-recurso" href="{r["url"]}" target="_blank" '
+                  f'rel="noopener">Más información en gob.pe →</a>') if r.get("url") else ""
         tarjetas += f"""<div class="recurso">
   {numero}
   <h4>{r['nombre']}</h4>
   <p>{r['descripcion']}</p>
   <p class="meta">{' · '.join(meta)}</p>
+  {enlace}
 </div>"""
 
     enlaces = pd.DataFrame([
@@ -2773,7 +2778,8 @@ def pagina_cierre() -> str:
     contenido = f"""<section>
 {cabecera("15", "phone-call", "Si necesitas ayuda")}
 <p class="entradilla">Estos números son gratuitos, funcionan en todo el país y atienden
-personas, no casos. Están verificados contra las fuentes oficiales el {verificado}.</p>
+personas, no casos. Están verificados contra las fuentes oficiales el {verificado}, y los enlaces
+de cada servicio se comprobaron el {enlaces_ok}.</p>
 
 <div class="cierre-animo">
   <p class="cierre-titulo">Si has llegado hasta aquí buscándote en los datos</p>

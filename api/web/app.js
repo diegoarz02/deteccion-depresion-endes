@@ -88,23 +88,39 @@ async function iniciar() {
 const RECURSOS_BASE = [
   { telefono: '113', nombre: 'Línea 113, opción 5 — Salud mental',
     descripcion: 'Orientación y apoyo psicológico gratuito del Ministerio de Salud.',
-    meta: 'Gratuito · 24 horas, todos los días' },
+    meta: 'Gratuito · 24 horas, todos los días',
+    url: 'https://www.gob.pe/institucion/minsa/campa%C3%B1as/6388-cuidado-de-la-salud-mental' },
   { telefono: '100', nombre: 'Línea 100 — Violencia familiar y sexual',
     descripcion: 'Atención del MIMP en castellano, quechua y aimara.',
-    meta: 'Gratuito · 24 horas, todos los días' },
+    meta: 'Gratuito · 24 horas, todos los días',
+    url: 'https://www.gob.pe/479-servicios-para-atender-casos-de-violencia-contra-las-mujeres-e-integrantes-del-grupo-familiar' },
   { telefono: '106', nombre: 'SAMU — Emergencias médicas',
     descripcion: 'Atención prehospitalaria de urgencias y emergencias.',
-    meta: 'Gratuito · 24 horas' },
+    meta: 'Gratuito · 24 horas',
+    url: 'https://www.gob.pe/1013-solicitar-atencion-medica-en-caso-de-emergencia-samu' },
+  { telefono: '', nombre: 'Centros de Salud Mental Comunitaria',
+    descripcion: 'Atención presencial en psicología, psiquiatría y trabajo social, cerca de tu casa.',
+    meta: 'Gratuito · según el establecimiento',
+    url: 'https://www.gob.pe/institucion/minsa/pages/10942-centros-de-salud-mental-comunitarios/' },
 ];
 
 function cargarRecursos() {
   document.getElementById('recursos').innerHTML = RECURSOS_BASE.map((r) => `
     <div class="recurso">
-      <div class="numero">${r.telefono}</div>
+      ${r.telefono ? `<div class="numero">${r.telefono}</div>` : ''}
       <h4>${r.nombre}</h4>
       <p>${r.descripcion}</p>
       <p class="meta">${r.meta}</p>
+      <a class="enlace-recurso" href="${r.url}" target="_blank" rel="noopener">Más información en gob.pe →</a>
     </div>`).join('');
+}
+
+/* Convierte en enlace las direcciones del portal del Estado que el servidor
+   incluye en el texto de crisis. Solo acepta gob.pe: cualquier otra dirección
+   se queda como texto. */
+function enlazarGobPe(html) {
+  return html.replace(/https:\/\/www\.gob\.pe\/[^\s<)]+/g,
+    (u) => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
 }
 
 /* ── Mapa ─────────────────────────────────────────────────────────── */
@@ -399,7 +415,7 @@ async function mostrarInterpretacion(perfil) {
     // repetirla dos veces en la misma pantalla la vacía de efecto.
     const cuerpo = (d.texto || '').split('\n\n---\n\n«')[0];
     caja.innerHTML = etiqueta +
-      `<div class="interpretacion-texto">${cuerpo.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</div>`;
+      `<div class="interpretacion-texto">${enlazarGobPe(cuerpo.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'))}</div>`;
     mostrarAnimo(d.frase_animo);
   } catch (e) {
     caja.innerHTML = '<p class="pista">Por ahora no se pudo redactar la interpretación. ' +

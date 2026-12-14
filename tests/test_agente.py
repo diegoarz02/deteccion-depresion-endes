@@ -69,6 +69,9 @@ def test_seleccionar_respeta_el_maximo():
 def test_formatear_solo_emite_contactos_del_catalogo():
     """El texto que llega al usuario no puede contener un número que no esté verificado."""
     texto = recursos.formatear(recursos.catalogo()["recursos"])
+    # Las direcciones llevan identificadores numéricos que no son teléfonos; se
+    # validan aparte contra ``urls_validas`` (tests/test_enlaces_ayuda.py).
+    texto = re.sub(r"https://\S+", "", texto)
     for t in re.findall(r"\b\d{3,9}\b", texto):
         assert any(t in v.replace(" ", "") for v in recursos.telefonos_validos()), t
 

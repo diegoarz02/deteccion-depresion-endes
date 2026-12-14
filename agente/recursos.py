@@ -79,6 +79,8 @@ def formatear(recursos: list[dict]) -> str:
             detalles.append(r["horario"].lower())
         if detalles:
             lineas.append(f"  ({', '.join(detalles)})")
+        if r.get("url"):
+            lineas.append(f"  Más información: {r['url']}")
         lineas.append("")
     return "\n".join(lineas).strip()
 

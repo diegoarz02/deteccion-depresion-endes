@@ -1,6 +1,7 @@
 {
   "_nota": "Catálogo fijo y verificado de recursos de ayuda. El modelo de lenguaje NUNCA genera un teléfono ni una URL: solo puede devolver identificadores de este archivo, y el código los sustituye por el dato real. Un modelo puede alucinar un número; enviar a una persona en crisis a un teléfono equivocado es un daño real.",
   "_verificado_el": "2026-08-30",
+  "_enlaces_comprobados_el": "2026-12-13",
   "_verificado_contra": [
     "Ministerio de Salud del Perú — gob.pe/minsa (comunicaciones oficiales sobre la Línea 113)",
     "Ministerio de la Mujer y Poblaciones Vulnerables — gob.pe/mimp (Línea 100 y Chat 100)",
@@ -20,7 +21,7 @@
       "gratuito": true,
       "horario": "24 horas, todos los días",
       "cobertura": "Nacional, desde teléfono fijo, celular o público",
-      "url": "https://www.gob.pe/minsa",
+      "url": "https://www.gob.pe/institucion/minsa/campa%C3%B1as/6388-cuidado-de-la-salud-mental",
       "canales_alternativos": [
         {"tipo": "WhatsApp", "valor": "955 557 000"},
         {"tipo": "WhatsApp", "valor": "952 842 623"},
@@ -39,7 +40,7 @@
       "gratuito": true,
       "horario": "24 horas, todos los días, incluidos feriados",
       "cobertura": "Nacional",
-      "url": "https://www.gob.pe/mimp",
+      "url": "https://www.gob.pe/479-servicios-para-atender-casos-de-violencia-contra-las-mujeres-e-integrantes-del-grupo-familiar",
       "canales_alternativos": [
         {"tipo": "Chat", "valor": "Chat 100, orientación en línea del MIMP"}
       ],
@@ -56,7 +57,7 @@
       "gratuito": true,
       "horario": "24 horas",
       "cobertura": "Nacional",
-      "url": "https://www.gob.pe/minsa",
+      "url": "https://www.gob.pe/1013-solicitar-atencion-medica-en-caso-de-emergencia-samu",
       "cuando_ofrecerlo": ["crisis", "emergencia_medica"]
     },
     {
@@ -70,7 +71,7 @@
       "gratuito": true,
       "horario": "Según el establecimiento",
       "cobertura": "Nacional, con presencia desigual entre regiones",
-      "url": "https://www.gob.pe/minsa",
+      "url": "https://www.gob.pe/institucion/minsa/pages/10942-centros-de-salud-mental-comunitarios/",
       "cuando_ofrecerlo": ["siempre", "sintomas_depresivos", "seguimiento"]
     },
     {
@@ -84,7 +85,7 @@
       "gratuito": false,
       "horario": "Según el servicio",
       "cobertura": "Nacional, con sede en Lima",
-      "url": "https://www.gob.pe/insm",
+      "url": "https://www.gob.pe/institucion/insm/sedes",
       "cuando_ofrecerlo": ["derivacion_especializada"]
     }
   ],

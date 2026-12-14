@@ -314,6 +314,11 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .recurso h4 { margin: 8px 0 5px; font-size: .97rem; color: var(--marca-oscura); }
 .recurso p { font-size: .86rem; color: var(--texto-suave); margin: 0 0 8px; }
 .recurso .meta { font-size: .79rem; color: var(--marca); font-weight: 600; }
+.recurso .enlace-recurso {
+  display: inline-block; margin-top: 2px; font-size: .83rem; font-weight: 600;
+  color: var(--marca); text-decoration: none; border-bottom: 1px solid currentColor;
+}
+.recurso .enlace-recurso:hover { color: var(--marca-oscura); }
 
 .aviso-legal {
   background: var(--crisis-fondo);
