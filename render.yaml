@@ -52,6 +52,10 @@ services:
       # plantillas deterministas sobre las cifras reales.
       - key: ANTHROPIC_API_KEY
         sync: false
+      # Alternativa gratuita: con GEMINI_API_KEY el agente reescribe la plantilla con
+      # Gemini. Mismo trato: se pega en el panel y nunca en el repositorio.
+      - key: GEMINI_API_KEY
+        sync: false
 
     # El servicio real está configurado en el panel con Auto-Deploy «On Commit»,
     # así que cada push a main publica. Se refleja aquí para que el archivo no

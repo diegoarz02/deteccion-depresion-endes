@@ -11,11 +11,11 @@ import contextlib
 import hashlib
 import json
 import logging
-import os
 import time
 from pathlib import Path
 
 import guardrails
+import llm
 import prompts
 import recursos
 from estado import EstadoAgente
@@ -222,18 +222,15 @@ def recuperar_contexto(estado: EstadoAgente) -> dict:
 def _hay_llm() -> bool:
     """Comprueba si se puede y se debe llamar al modelo de lenguaje.
 
-    Tres condiciones, y basta que falle una para caer al modo degradado: que
-    haya clave, que la librería esté instalada, y que quede presupuesto del día.
+    Dos condiciones, y basta que falle una para caer al modo degradado: que haya
+    un proveedor disponible (Claude o Gemini, ver ``llm.py``) y que quede
+    presupuesto del día.
 
     La tercera es la que hace seguro exponer el endpoint en una URL pública. Sin
     ella, un enlace repartido en clase es una factura abierta a quien quiera
     pulsarlo en bucle.
     """
-    if not os.getenv("ANTHROPIC_API_KEY"):
-        return False
-    try:
-        import langchain_anthropic  # noqa: F401
-    except ImportError:
+    if llm.proveedor() is None:
         return False
     try:
         import presupuesto
@@ -265,9 +262,6 @@ def redactar_interpretacion(estado: EstadoAgente) -> dict:
                 "trazas": _traza(estado, "redactar_interpretacion", inicio,
                                  "modo degradado: sin clave de API")}
     try:
-        from langchain_anthropic import ChatAnthropic
-
-        llm = ChatAnthropic(model="claude-sonnet-5", temperature=0.3, max_tokens=600)
         mensaje = prompts.USUARIO.format(
             perfil=json.dumps(perfil, ensure_ascii=False, indent=2),
             probabilidad=pred["probabilidad_pct"],
@@ -286,7 +280,15 @@ def redactar_interpretacion(estado: EstadoAgente) -> dict:
                 "No hay suficientes personas con esta combinación exacta en la encuesta "
                 "para dar un recuento directo. Dilo así y usa solo la estimación."),
         )
-        r = llm.invoke([("system", prompts.SISTEMA), ("human", mensaje)])
+        # La plantilla verificada va como texto base: el modelo no parte de cero
+        # ni inventa estructura, solo la dice con más calidez. El control de
+        # seguridad revisa el resultado igual que revisaría cualquier borrador.
+        base = prompts.plantilla_determinista(pred, perfil, contexto, observado)
+        mensaje += ("\n\nTEXTO BASE VERIFICADO (misma información, redactada con plantillas). "
+                    "Reescríbelo con tus palabras, más cálido y natural, sin añadir, quitar "
+                    "ni cambiar ninguna cifra y sin teléfonos ni enlaces:\n" + base)
+        texto_llm, proveedor = llm.generar(prompts.SISTEMA, mensaje, temperatura=0.3,
+                                           max_tokens=900)
         # Se anota después de la llamada, no antes: contar los intentos fallidos
         # dejaría que un proveedor caído agotase el presupuesto del día sin
         # haber redactado una sola respuesta.
@@ -294,8 +296,9 @@ def redactar_interpretacion(estado: EstadoAgente) -> dict:
             import presupuesto
 
             presupuesto.registrar_uso()
-        return {"borrador": r.content.strip(), "modo": "llm",
-                "trazas": _traza(estado, "redactar_interpretacion", inicio, "redactado con LLM")}
+        return {"borrador": texto_llm, "modo": "llm",
+                "trazas": _traza(estado, "redactar_interpretacion", inicio,
+                                 f"redactado con {proveedor} a partir de la plantilla")}
     except Exception as e:
         log.warning("El LLM falló, se pasa a modo degradado: %s", e)
         texto = prompts.plantilla_determinista(pred, perfil, contexto, observado)
@@ -332,17 +335,14 @@ def reescribir(estado: EstadoAgente) -> dict:
 
     if estado.get("modo") == "llm" and _hay_llm():
         try:
-            from langchain_anthropic import ChatAnthropic
-
-            llm = ChatAnthropic(model="claude-sonnet-5", temperature=0.2, max_tokens=600)
-            r = llm.invoke([
-                ("system", prompts.SISTEMA),
-                ("human", f"Texto anterior:\n{estado['borrador']}\n\n"
-                          + prompts.REESCRITURA.format(motivo=motivo)),
-            ])
-            return {"borrador": r.content.strip(), "intentos": intentos,
+            texto_nuevo, proveedor = llm.generar(
+                prompts.SISTEMA,
+                f"Texto anterior:\n{estado['borrador']}\n\n"
+                + prompts.REESCRITURA.format(motivo=motivo),
+                temperatura=0.2, max_tokens=900)
+            return {"borrador": texto_nuevo, "intentos": intentos,
                     "trazas": _traza(estado, "reescribir", inicio,
-                                     f"intento {intentos} con LLM")}
+                                     f"intento {intentos} con {proveedor}")}
         except Exception as e:
             log.warning("Falló la reescritura con LLM: %s", e)
 

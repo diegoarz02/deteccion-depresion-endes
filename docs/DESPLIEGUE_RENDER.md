@@ -51,6 +51,7 @@ Comprueba que quedó así, y corrige lo que no coincida:
 | Key | Value |
 |---|---|
 | `ANTHROPIC_API_KEY` | *(tu clave)* |
+| `GEMINI_API_KEY` | *(opcional: clave gratuita de Google AI Studio; sin ninguna de las dos el agente usa plantillas)* |
 
 Las otras cuatro —`PYTHON_VERSION`, `LOG_LEVEL`, `RATE_LIMIT`, `CORS_ORIGINS`— vienen del
 `render.yaml` y no hay que tocarlas.
