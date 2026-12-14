@@ -309,8 +309,9 @@ conexi&oacute;n al servidor: los datos van dentro de esta p&aacute;gina.</p>
       + Math.round(t.prevalencia) + ' coloreados representan a quienes dieron positivo al '
       + 'tamizaje, y ' + (100 - Math.round(t.prevalencia)) + ' en gris a quienes no.');
 
-    detalle.innerHTML = 'Sobre ' + t.n.toLocaleString('es-PE').replace(/,/g, ' ') + ' personas, '
-      + t.eventos + ' dieron positivo.';
+    detalle.innerHTML = 'Proporción ponderada con los pesos de la encuesta. Sobre '
+      + t.n.toLocaleString('es-PE').replace(/,/g, ' ') + ' personas de la muestra, '
+      + t.eventos + ' dieron positivo (conteos sin ponderar).';
 
     var extras = dibujarBarras(v, t);
     interpretar(v, t, extras);
