@@ -177,7 +177,7 @@ máquina de desarrollo.
 ### 3. Comprobar que el entorno funciona
 
 ```bash
-python -m pytest -q            # 154 pruebas; las de verificación contra los .sav se saltan solas
+python -m pytest -q            # 163 pruebas; las de verificación contra los .sav se saltan solas
 python -m ruff check .
 ```
 
@@ -193,7 +193,7 @@ make data          # dataset único desde los .sav, con georreferenciación
 make analisis      # las catorce etapas del análisis epidemiológico
 make boletin       # boletín de 15 secciones en boletin/ y docs/referencias.bib
 make notebooks     # genera los nueve notebooks y los ejecuta
-make tests         # 154 pruebas: dataset, geografía, agente, API y medidas de asociación
+make tests         # 163 pruebas: dataset, geografía, agente, API y medidas de asociación
 make equivalencia  # réplica en R y comparación con Python
 make web           # aplicación interactiva en http://localhost:8000
 make agente        # demostración del agente LangGraph
@@ -285,9 +285,11 @@ quedan en el análisis local, y los valores SHAP del boletín están precalculad
 
 ### 4. Agente LangGraph
 
-Interpreta los resultados en lenguaje natural. Ocho nodos, aristas condicionales y un
+Interpreta los resultados en lenguaje natural. Once nodos, aristas condicionales y un
 **guardrail por reglas** que bloquea lenguaje diagnóstico, consejo farmacológico y
-contenido sobre autolesión, con un tope de dos reescrituras.
+contenido sobre autolesión, con un tope de dos reescrituras. La detección de crisis ocurre
+antes de cualquier llamada al modelo y, si se activa, desvía a un mensaje fijo con los
+recursos de ayuda.
 
 **Funciona sin clave de API.** En modo degradado redacta con plantillas deterministas
 construidas sobre las mismas cifras del modelo, así que el proyecto entero se puede

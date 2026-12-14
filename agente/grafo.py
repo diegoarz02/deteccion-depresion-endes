@@ -4,23 +4,29 @@ Flujo::
 
     START
       └─> validar_entrada
-            ├─[inválido]────────────────────────> manejar_error ──> END
-            └─[válido]──> predecir
-                            ├─[error]───────────> manejar_error ──> END
-                            └─> recuperar_contexto ──> redactar_interpretacion
-                                                              │
-                                                              v
-                                                     verificar_seguridad
-                                          ┌───────────────────┼───────────────┐
-                                    [aprobado]          [reescribir]     [bloqueado]
-                                          │                   │               │
-                                          v                   v               v
-                                  formatear_salida       reescribir     manejar_error
-                                          │                   │               │
-                                          │                   └──> verificar_seguridad
-                                          │                        (máx. 2 intentos)
-                                          v                                   v
-                                         END                                 END
+            ├─[inválido]────────────────────────────> manejar_error ──> END
+            └─[válido]──> detectar_crisis
+                            ├─[crisis]──────────────> respuesta_crisis_fija ──> END
+                            └─[sin crisis]──> predecir
+                                                ├─[error]───> manejar_error ──> END
+                                                └─> recuperar_contexto
+                                                          │
+                                                          v
+                                                redactar_interpretacion
+                                                          │
+                                                          v
+                                                 verificar_seguridad
+                                      ┌───────────────────┼───────────────┐
+                                [aprobado]          [reescribir]     [bloqueado]
+                                      │                   │               │
+                                      v                   v               v
+                              seleccionar_recursos    reescribir     manejar_error
+                                      │                   │               │
+                                      v                   │               v
+                               formatear_salida           │              END
+                                      │                   v
+                                      v          verificar_seguridad
+                                     END         (máx. 2 intentos)
 
 Uso
 ---
