@@ -138,6 +138,16 @@ def predecir(estado: EstadoAgente) -> dict:
                 "trazas": _traza(estado, "predecir", inicio, f"error: {str(e)[:90]}")}
 
 
+def _leer_tabla(nombre: str) -> list[dict]:
+    """Lee un CSV de resultados/tablas como lista de diccionarios.
+
+    Los CSV se guardaron con BOM (utf-8-sig) para que Excel los abra bien.
+    """
+    import csv
+    with open(TABLAS / nombre, encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+
 # ─────────────────────────────────────────────────────────────────────
 # 3. Recuperación de contexto
 # ─────────────────────────────────────────────────────────────────────
@@ -154,41 +164,41 @@ def recuperar_contexto(estado: EstadoAgente) -> dict:
     perfil = estado.get("perfil") or {}
     contexto: list[str] = []
 
+    # Se lee con la biblioteca estándar y no con pandas: el despliegue en Render
+    # instala solo api/requirements.txt, sin pandas, y con pandas este nodo
+    # fallaba en silencio y el agente redactaba sin los hallazgos del estudio.
     try:
-        import pandas as pd
-
-        prev = pd.read_csv(TABLAS / "tabla_08_prevalencias_ponderadas.csv")
+        prev = _leer_tabla("tabla_08_prevalencias_ponderadas.csv")
         for campo, variable in [("sexo", "Sexo"), ("grupo_etario", "Grupo etario"),
                                 ("region_natural", "Región natural")]:
             valor = perfil.get(campo)
             if not valor:
                 continue
-            fila = prev[(prev.variable == variable) & (prev.categoria == str(valor))]
-            if len(fila):
-                r = fila.iloc[0]
+            fila = next((r for r in prev if r["variable"] == variable
+                         and r["categoria"] == str(valor)), None)
+            if fila:
                 contexto.append(
                     "En el grupo «{}» la prevalencia ponderada es del {} %.".format(
-                        valor, f"{r.prevalencia:.1f}".replace(".", ",")))
+                        valor, f"{float(fila['prevalencia']):.1f}".replace(".", ",")))
 
-        brecha = pd.read_csv(TABLAS / "tabla_11_brecha_atencion.csv")
+        brecha = _leer_tabla("tabla_11_brecha_atencion.csv")
         contexto.append(
-            f"En el Perú, el {brecha.brecha.iloc[0]:.0f} % de las personas con "
+            f"En el Perú, el {float(brecha[0]['brecha']):.0f} % de las personas con "
             f"sintomatología depresiva moderada o grave no recibió atención "
             f"profesional en los últimos doce meses.")
 
-        log_t = pd.read_csv(TABLAS / "tabla_22_logistica_diseno_complejo.csv")
+        log_t = _leer_tabla("tabla_22_logistica_diseno_complejo.csv")
         for termino, campo in [("alcohol_problematico", "consumo_problematico_alcohol"),
                                ("hta_dx", "hipertension"), ("diabetes_dx", "diabetes")]:
             if perfil.get(campo):
-                fila = log_t[log_t.termino == termino]
-                if len(fila):
-                    r = fila.iloc[0]
+                fila = next((r for r in log_t if r["termino"] == termino), None)
+                if fila:
                     contexto.append(
                         "En el modelo ajustado, ese factor se asocia con un odds ratio "
                         "de {} (IC 95 % {} – {}).".format(
-                            f"{r['or']:.2f}".replace(".", ","),
-                            f"{r.ic_inf:.2f}".replace(".", ","),
-                            f"{r.ic_sup:.2f}".replace(".", ",")))
+                            f"{float(fila['or']):.2f}".replace(".", ","),
+                            f"{float(fila['ic_inf']):.2f}".replace(".", ","),
+                            f"{float(fila['ic_sup']):.2f}".replace(".", ",")))
     except Exception as e:
         log.warning("No se pudo recuperar contexto: %s", e)
 

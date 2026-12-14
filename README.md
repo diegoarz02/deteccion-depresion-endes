@@ -291,6 +291,12 @@ contenido sobre autolesión, con un tope de dos reescrituras. La detección de c
 antes de cualquier llamada al modelo y, si se activa, desvía a un mensaje fijo con los
 recursos de ayuda.
 
+Hoy esa ruta se activa por la API (`POST /interpretar` con `item_autolesion` o
+`phq9_score`): el formulario web de «Gente como tú» todavía no pide esos datos, así que
+quien usa la aplicación no llega a ella. El nodo `recuperar_contexto` lee las tablas de
+`resultados/tablas/` con la biblioteca estándar, sin pandas, para que funcione también en
+el despliegue de Render, que instala solo `api/requirements.txt`.
+
 **Funciona sin clave de API.** En modo degradado redacta con plantillas deterministas
 construidas sobre las mismas cifras del modelo, así que el proyecto entero se puede
 evaluar sin depender de un proveedor externo.
