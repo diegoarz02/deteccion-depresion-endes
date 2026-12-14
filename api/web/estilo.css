@@ -1,0 +1,517 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Explorador epidemiológico de la depresión en el Perú · ENDES 2025
+   Componentes. Los colores y la tipografía vienen de identidad.css.
+   ═══════════════════════════════════════════════════════════════════ */
+
+@import url("/estatico/identidad.css");
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--fuente-texto);
+  color: var(--texto);
+  background: var(--fondo);
+  line-height: 1.68;
+  font-size: 16.5px;
+  -webkit-font-smoothing: antialiased;
+  /* Textura de papel muy leve: dos gradientes radiales de la propia paleta.
+     No se percibe como patrón, solo evita que el fondo se lea como pantalla. */
+  background-image:
+    radial-gradient(circle at 12% 0%, var(--verde-050) 0%, transparent 42%),
+    radial-gradient(circle at 92% 8%, var(--miel-100) 0%, transparent 38%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3, h4 { font-family: var(--fuente-titulo); font-weight: 600; letter-spacing: -.012em; }
+
+.envoltorio { max-width: var(--ancho); margin: 0 auto; padding: 0 24px; }
+
+.saltar {
+  position: absolute; left: -9999px; background: var(--marca-oscura); color: var(--tierra-000);
+  padding: 12px 20px; z-index: 200; border-radius: 0 0 var(--radio-s) 0;
+}
+.saltar:focus { left: 0; }
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 3px solid var(--acento); outline-offset: 2px; border-radius: 4px;
+}
+
+/* ── Cabecera ────────────────────────────────────────────────────── */
+.cabecera {
+  background: color-mix(in srgb, var(--superficie) 88%, transparent);
+  backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--borde);
+  position: sticky; top: 0; z-index: 50;
+}
+.cabecera-fila { display: flex; align-items: center; gap: 18px; padding: 13px 24px; }
+.marca {
+  font-family: var(--fuente-titulo); font-weight: 700; color: var(--marca-oscura);
+  text-decoration: none; font-size: 1.06rem; display: flex; align-items: center; gap: 10px;
+}
+.marca span { color: var(--marca); font-weight: 500; font-size: .9rem; }
+/* Marca gráfica: un brote. Crecimiento, no diagnóstico. */
+.marca::before {
+  content: ""; width: 22px; height: 22px; flex: none;
+  background: var(--marca); border-radius: 50% 12% 50% 12%; transform: rotate(-12deg);
+}
+.cabecera nav { margin-left: auto; display: flex; gap: 4px; }
+.cabecera nav a {
+  color: var(--texto-suave); text-decoration: none; padding: 7px 13px;
+  border-radius: 999px; font-size: .89rem; transition: background .15s, color .15s;
+}
+.cabecera nav a:hover { background: var(--marca-clara); color: var(--marca-oscura); }
+.boton-tema {
+  border: 1px solid var(--borde); background: var(--superficie); color: var(--texto-suave);
+  border-radius: 999px; padding: 6px 12px; cursor: pointer; font-size: 1rem; line-height: 1;
+}
+.boton-tema:hover { border-color: var(--marca); color: var(--marca); }
+
+.despertando {
+  background: var(--destacado-claro); border-bottom: 1px solid var(--miel-300);
+  color: var(--miel-700); padding: 12px 24px; font-size: .92rem; text-align: center;
+}
+.girando {
+  display: inline-block; width: 13px; height: 13px; margin-right: 9px;
+  border: 2px solid var(--destacado); border-top-color: transparent; border-radius: 50%;
+  animation: girar .9s linear infinite; vertical-align: -2px;
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+
+/* ── Intro ───────────────────────────────────────────────────────── */
+.intro { padding: 52px 0 28px; max-width: 74ch; }
+.intro h1 {
+  font-size: clamp(2rem, 4.4vw, 2.7rem); color: var(--marca-oscura);
+  margin: 0 0 18px; line-height: 1.16; letter-spacing: -.024em;
+}
+.intro p { margin: 0 0 14px; color: var(--texto-suave); font-size: 1.04rem; }
+.intro .destacado {
+  color: var(--acento-oscuro); font-weight: 600; background: var(--acento-claro);
+  display: inline-block; padding: 10px 17px; border-radius: 999px; margin-top: 8px;
+  font-size: .93rem;
+}
+
+/* ── Pasos ───────────────────────────────────────────────────────── */
+.pasos { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 28px; }
+.paso {
+  font-size: .8rem; padding: 6px 14px; border-radius: 999px;
+  background: var(--superficie); border: 1px solid var(--borde); color: var(--texto-suave);
+  transition: all .18s;
+}
+.paso.activo { background: var(--marca); color: var(--tierra-000); border-color: var(--marca); }
+[data-tema="oscuro"] .paso.activo { color: var(--tierra-050); }
+.paso.hecho { border-color: var(--verde-300); color: var(--marca); background: var(--verde-050); }
+
+/* ── Disposición ─────────────────────────────────────────────────── */
+.disposicion { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: start; }
+@media (max-width: 940px) { .disposicion { grid-template-columns: 1fr; } }
+
+.panel {
+  background: var(--superficie); border: 1px solid var(--borde);
+  border-radius: var(--radio-l); padding: 30px; box-shadow: var(--sombra-2);
+}
+.panel.ancho { margin-top: 26px; }
+.panel h2 {
+  font-size: 1.32rem; color: var(--marca-oscura); margin: 0 0 8px;
+  padding-bottom: 12px; border-bottom: 2px solid var(--marca-clara);
+}
+.panel h3 {
+  font-size: 1.08rem; color: var(--marca-oscura); margin: 32px 0 10px;
+  padding-top: 20px; border-top: 1px solid var(--borde-suave);
+}
+.ayuda-seccion { font-size: .9rem; color: var(--texto-suave); margin: 12px 0 20px; }
+
+/* ── Campos ──────────────────────────────────────────────────────── */
+.campo { margin-bottom: 20px; border: 0; padding: 0; }
+.campo label, .campo legend {
+  display: block; font-size: .87rem; font-weight: 600; color: var(--texto); margin-bottom: 6px;
+}
+.campo select, .campo input[type="number"] {
+  width: 100%; padding: 11px 13px; border: 1px solid var(--borde); border-radius: var(--radio-s);
+  background: var(--superficie); color: var(--texto); font-size: .95rem;
+  font-family: var(--fuente-texto); transition: border-color .15s, box-shadow .15s;
+}
+.campo select:hover, .campo input[type="number"]:hover { border-color: var(--verde-300); }
+.campo select:focus, .campo input[type="number"]:focus {
+  border-color: var(--marca); box-shadow: 0 0 0 3px var(--marca-clara);
+}
+.pista { font-size: .81rem; color: var(--texto-suave); margin: 6px 0 0; }
+
+.interruptores { display: grid; gap: 8px; margin-top: 10px; }
+.interruptor {
+  display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px;
+  border: 1px solid var(--borde); border-radius: var(--radio-s); cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.interruptor:hover { border-color: var(--verde-300); background: var(--verde-050); }
+.interruptor:has(input:checked) { border-color: var(--marca); background: var(--marca-clara); }
+.interruptor input { margin-top: 3px; accent-color: var(--marca); width: 17px; height: 17px; }
+.interruptor span { display: flex; flex-direction: column; }
+.interruptor strong { font-size: .91rem; font-weight: 600; }
+.interruptor em { font-size: .79rem; color: var(--texto-suave); font-style: normal; }
+
+.boton-principal {
+  width: 100%; padding: 15px; background: var(--marca); color: var(--tierra-000); border: 0;
+  border-radius: var(--radio-s); font-size: 1rem; font-weight: 600; cursor: pointer;
+  font-family: var(--fuente-texto); margin-top: 10px;
+  transition: background .16s, transform .12s, box-shadow .16s;
+  box-shadow: var(--sombra-1);
+}
+.boton-principal:hover {
+  background: var(--marca-oscura); transform: translateY(-1px); box-shadow: var(--sombra-2);
+}
+.boton-principal:active { transform: translateY(0); }
+[data-tema="oscuro"] .boton-principal { color: var(--tierra-050); }
+
+/* ── Resultado: el hecho observado manda ─────────────────────────── */
+/* El número grande es una tasa observada en la encuesta, no una predicción.
+   Con un valor predictivo positivo de 0,147, una probabilidad personal en
+   grande promete algo que el modelo no puede cumplir. */
+.marcador { text-align: center; padding: 20px 0 10px; }
+.observado-etiqueta {
+  font-size: .82rem; text-transform: uppercase; letter-spacing: .09em;
+  color: var(--texto-suave); font-weight: 600; margin-bottom: 6px;
+}
+.observado-cifra {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(3.2rem, 9vw, 4.6rem); font-weight: 600; line-height: .98;
+  letter-spacing: -.035em; color: var(--marca-oscura);
+  font-variant-numeric: tabular-nums;
+}
+.observado-cifra small { font-size: .38em; font-weight: 500; color: var(--texto-suave); }
+.observado-frase {
+  font-size: 1.02rem; color: var(--texto); margin: 14px auto 0; max-width: 44ch;
+  line-height: 1.55;
+}
+.observado-detalle { font-size: .85rem; color: var(--texto-suave); margin: 12px 0 0; }
+
+/* Cien puntos: la traducción visual de «X de cada 100». Una frecuencia
+   natural se entiende mejor vista que leída. */
+.rejilla-cien {
+  display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px;
+  max-width: 300px; margin: 20px auto 6px;
+}
+.rejilla-cien i {
+  aspect-ratio: 1; border-radius: 50%; background: var(--borde); display: block;
+}
+.rejilla-cien i.marcado { background: var(--marca); }
+.rejilla-cien i.parcial { background: var(--verde-300); }
+
+.aviso-impreciso {
+  background: var(--destacado-claro); border-left: 4px solid var(--destacado);
+  border-radius: var(--radio-s); padding: 12px 15px; font-size: .86rem;
+  color: var(--miel-700); margin: 14px 0 0; text-align: left;
+}
+
+/* La estimación del modelo baja de jerarquía: sigue estando, en segundo plano. */
+.estimacion-modelo {
+  margin-top: 26px; padding-top: 20px; border-top: 1px dashed var(--borde);
+}
+.estimacion-modelo .titulo-secundario {
+  font-size: .8rem; text-transform: uppercase; letter-spacing: .08em;
+  color: var(--texto-suave); font-weight: 600; margin-bottom: 10px;
+}
+.estimacion-fila {
+  display: flex; align-items: baseline; justify-content: center; gap: 12px; flex-wrap: wrap;
+}
+.estimacion-valor {
+  font-size: 1.7rem; font-weight: 600; font-family: var(--fuente-titulo);
+  color: var(--texto-suave); font-variant-numeric: tabular-nums;
+}
+.categoria { font-size: .95rem; font-weight: 600; color: var(--texto-suave); }
+.barra {
+  height: 9px; background: var(--borde-suave); border-radius: 999px; overflow: hidden;
+  margin: 16px 0 8px;
+}
+.barra > div { height: 100%; width: 0; border-radius: 999px; transition: width .6s cubic-bezier(.4, 0, .2, 1); }
+.incertidumbre { font-size: .84rem; color: var(--texto-suave); margin: 6px 0 0; }
+
+.riesgo-bajo { color: var(--protector); }
+.barra .riesgo-bajo { background: var(--protector); }
+.riesgo-medio { color: var(--destacado); }
+.barra .riesgo-medio { background: var(--destacado); }
+.riesgo-alto { color: var(--riesgo); }
+.barra .riesgo-alto { background: var(--riesgo); }
+
+/* ── Panel «por qué este número no te describe» ──────────────────── */
+/* No es un descargo legal escondido: es el mejor contenido del proyecto y
+   tiene el peso visual que le corresponde. */
+.panel-limites {
+  background: linear-gradient(160deg, var(--verde-050), var(--miel-100));
+  border: 1px solid var(--verde-200);
+  border-radius: var(--radio-l); padding: 28px 30px; margin-top: 26px;
+  box-shadow: var(--sombra-1);
+}
+[data-tema="oscuro"] .panel-limites {
+  background: linear-gradient(160deg, var(--verde-050), var(--tierra-100));
+}
+.panel-limites h2 {
+  font-size: 1.28rem; color: var(--marca-oscura); margin: 0 0 6px; border: 0; padding: 0;
+}
+.panel-limites > p:first-of-type { color: var(--texto-suave); margin: 0 0 20px; font-size: .95rem; }
+.limites-rejilla {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px;
+}
+.limite {
+  background: var(--superficie); border-radius: var(--radio); padding: 18px 19px;
+  border: 1px solid var(--borde-suave);
+}
+.limite .cifra {
+  font-family: var(--fuente-titulo); font-size: 1.85rem; font-weight: 600;
+  color: var(--acento-oscuro); line-height: 1.05; font-variant-numeric: tabular-nums;
+}
+.limite p { margin: 8px 0 0; font-size: .88rem; line-height: 1.55; color: var(--texto-suave); }
+.limites-cierre {
+  margin: 20px 0 0; padding: 16px 18px; background: var(--superficie);
+  border-left: 4px solid var(--marca); border-radius: var(--radio-s);
+  font-size: .94rem; line-height: 1.62;
+}
+.limites-cierre strong { color: var(--marca-oscura); }
+
+/* ── Comparación, mapa, factores ─────────────────────────────────── */
+.comparacion { display: grid; gap: 9px; }
+.fila-comp {
+  display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center;
+  padding: 12px 15px; border-radius: var(--radio-s); background: var(--fondo); font-size: .92rem;
+}
+.fila-comp.destacada {
+  background: var(--marca-clara); border-left: 4px solid var(--marca); font-weight: 500;
+}
+.fila-comp b { font-variant-numeric: tabular-nums; color: var(--marca-oscura); }
+
+.lienzo-mapa { display: flex; justify-content: center; padding: 10px 0; }
+#mapa { width: 100%; max-width: 310px; height: auto; }
+.leyenda-mapa { font-size: .82rem; color: var(--texto-suave); text-align: center; margin: 6px 0 0; }
+
+.factor {
+  display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 11px 15px;
+  border-radius: var(--radio-s); background: var(--fondo); margin-bottom: 8px; font-size: .92rem;
+}
+.factor .peso { font-weight: 600; color: var(--acento-oscuro); font-variant-numeric: tabular-nums; }
+
+.interpretacion-texto {
+  font-size: .95rem; line-height: 1.75; white-space: pre-wrap;
+  background: var(--fondo); padding: 19px 21px; border-radius: var(--radio);
+  border-left: 4px solid var(--marca);
+}
+.etiqueta-modo {
+  display: inline-block; font-size: .74rem; padding: 4px 12px; border-radius: 999px;
+  background: var(--marca-clara); color: var(--marca-oscura); margin-bottom: 11px; font-weight: 600;
+}
+.etiqueta-modo.crisis { background: var(--crisis-fondo); color: var(--crisis); }
+
+/* ── Recursos ────────────────────────────────────────────────────── */
+.recursos { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin: 18px 0; }
+.recurso {
+  border: 1px solid var(--borde); border-left: 5px solid var(--marca);
+  border-radius: var(--radio); padding: 19px; background: var(--superficie);
+  transition: transform .16s, box-shadow .16s;
+}
+.recurso:hover { transform: translateY(-2px); box-shadow: var(--sombra-2); }
+.recurso .numero {
+  font-family: var(--fuente-titulo); font-size: 1.9rem; font-weight: 700;
+  color: var(--marca); line-height: 1;
+}
+.recurso h4 { margin: 8px 0 5px; font-size: .97rem; color: var(--marca-oscura); }
+.recurso p { font-size: .86rem; color: var(--texto-suave); margin: 0 0 8px; }
+.recurso .meta { font-size: .79rem; color: var(--marca); font-weight: 600; }
+
+.aviso-legal {
+  background: var(--crisis-fondo);
+  border: 1px solid color-mix(in srgb, var(--crisis) 28%, transparent);
+  border-radius: var(--radio); padding: 18px 21px; font-size: .89rem;
+  line-height: 1.64; margin-top: 18px;
+}
+.aviso-legal strong { color: var(--crisis); }
+
+.lista-limpia { padding-left: 20px; }
+.lista-limpia li { margin-bottom: 8px; font-size: .93rem; }
+
+footer {
+  border-top: 1px solid var(--borde); margin-top: 48px; padding: 32px 0 40px;
+  font-size: .85rem; color: var(--texto-suave);
+}
+footer p { margin: 0 0 8px; max-width: 92ch; }
+
+@media (max-width: 720px) {
+  .intro { padding: 34px 0 22px; }
+  .panel { padding: 22px; }
+  .panel-limites { padding: 22px; }
+  .envoltorio { padding: 0 16px; }
+  .rejilla-cien { grid-template-columns: repeat(10, 1fr); max-width: 220px; }
+}
+
+/* ── Entrada ─────────────────────────────────────────────────────────
+   Una frase de encuadre, no un bloque de advertencias. La honestidad se
+   mantiene; lo que baja es la dosis. Repetir cinco veces que la herramienta
+   no sirve para ti deja al lector preguntándose para qué existe la página. */
+.intro h1 { text-wrap: balance; max-width: 18ch; }
+.intro .encuadre {
+  font-size: .93rem; color: var(--texto-suave); border-left: 3px solid var(--verde-300);
+  padding-left: 14px; margin-top: 18px; max-width: 56ch;
+}
+
+.boton-menu {
+  display: none; align-items: center; justify-content: center;
+  border: 1px solid var(--borde); background: var(--superficie); color: var(--texto-suave);
+  border-radius: 999px; padding: 6px 12px; cursor: pointer; font-size: 1.05rem;
+  line-height: 1; margin-left: auto;
+}
+.boton-menu:hover { border-color: var(--marca); color: var(--marca); }
+
+/* ── Cabecera responsive ─────────────────────────────────────────────
+   A 390 px la marca larga se partía en cuatro líneas, la navegación se
+   desbordaba con «Ayu…» cortado y el botón de tema salía de pantalla. Es lo
+   primero que ve alguien desde el celular. */
+@media (max-width: 620px) {
+  .cabecera-fila { padding: 10px 16px; gap: 10px; flex-wrap: nowrap; }
+  .marca { font-size: .98rem; white-space: nowrap; }
+  .marca::before { width: 18px; height: 18px; }
+  /* La navegación se guarda tras el botón de menú: tres enlaces cortos no
+     justifican robarle dos líneas a la pantalla. */
+  .cabecera nav {
+    position: absolute; top: 100%; right: 12px; left: 12px;
+    background: var(--superficie); border: 1px solid var(--borde);
+    border-radius: var(--radio); box-shadow: var(--sombra-3);
+    flex-direction: column; gap: 2px; padding: 8px; display: none; z-index: 60;
+  }
+  .cabecera[data-menu="abierto"] nav { display: flex; }
+  .cabecera nav a { padding: 11px 14px; font-size: .95rem; }
+  .boton-menu { display: inline-flex; }
+  .boton-tema { flex: none; }
+}
+
+/* ── Estado vacío del resultado ──────────────────────────────────────
+   El guion largo a tamaño de titular se leía como una barra negra gruesa:
+   parecía un fallo de renderizado, no un campo por rellenar. */
+.observado-cifra.vacio { color: var(--texto-tenue); font-size: 2.2rem; letter-spacing: 0; }
+.observado-cifra.vacio small { display: none; }
+
+/* ════════════════════════════════════════════════════════════════════
+   Compresión del formulario
+   La página medía 4 036 px antes de calcular nada, y el panel de resultado
+   1 212 de ellos estaba casi vacío. Mucho recuadro largo con poco dentro se
+   lee como una página a medio hacer.
+   ════════════════════════════════════════════════════════════════════ */
+
+.panel { padding: 24px; }
+.panel h3 { margin: 22px 0 10px; padding-top: 16px; }
+.campo { margin-bottom: 14px; }
+
+/* Campos cortos en fila: sexo, grupo y edad caben de sobra juntos. */
+.fila-campos { display: grid; grid-template-columns: 1fr 1fr 90px; gap: 10px; }
+.fila-campos.dos { grid-template-columns: 1fr 1.4fr; }
+.fila-campos .campo { margin-bottom: 6px; }
+@media (max-width: 520px) {
+  .fila-campos, .fila-campos.dos { grid-template-columns: 1fr 1fr; }
+  .fila-campos .campo:last-child { grid-column: 1 / -1; }
+}
+
+/* Las seis casillas eran tarjetas de ancho completo con borde, ~85 px cada
+   una: 510 px solo en marcar seis casillas. En rejilla y sin caja individual
+   ocupan un tercio. */
+.interruptores { grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 4px 12px; }
+.interruptor {
+  border: 0; padding: 7px 8px; border-radius: var(--radio-s); gap: 9px;
+  align-items: center;
+}
+.interruptor:hover { background: var(--verde-050); border: 0; }
+.interruptor:has(input:checked) { background: var(--marca-clara); border: 0; }
+.interruptor strong { font-size: .88rem; font-weight: 600; line-height: 1.25; }
+.interruptor em { font-size: .75rem; line-height: 1.3; }
+
+/* ── Bloque de espera ────────────────────────────────────────────────
+   Sustituye a cinco secciones vacías con sus títulos. Dice qué va a pasar,
+   que es lo único que hace falta antes de calcular. */
+.panel.espera { text-align: left; }
+.espera-icono {
+  font-size: 2rem; color: var(--verde-300); line-height: 1; margin-bottom: 10px;
+}
+.panel.espera h2 { border: 0; padding: 0; margin-bottom: 14px; font-size: 1.2rem; }
+.espera-lista {
+  margin: 0; padding-left: 20px; display: grid; gap: 9px;
+  font-size: .92rem; color: var(--texto-suave);
+}
+.espera-lista strong { color: var(--texto); font-weight: 600; }
+.espera-pie {
+  margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--borde-suave);
+  font-size: .88rem; color: var(--texto-suave);
+}
+
+/* La aparición del resultado, corta. Quien pide menos movimiento no la recibe:
+   la regla global de prefers-reduced-motion ya la anula. */
+.resultado.entrando { animation: aparecer .34s cubic-bezier(.2, .7, .3, 1); }
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ── Recuadro de la frase de ánimo ───────────────────────────────────
+   Es el último bloque que alguien lee. Tiene identidad propia para que se
+   sienta como un cierre y no como un pie de página: fondo distinto, serif
+   generosa, y una comilla grande de fondo que da aire sin recargar. */
+.tarjeta-animo {
+  position: relative; overflow: hidden; margin: 30px 0 0; padding: 26px 28px 22px;
+  background: linear-gradient(150deg, var(--verde-050), var(--miel-100));
+  border: 1px solid var(--verde-200); border-radius: var(--radio-l);
+}
+[data-tema="oscuro"] .tarjeta-animo {
+  background: linear-gradient(150deg, var(--verde-050), var(--tierra-100));
+}
+.tarjeta-animo::before {
+  content: "\201C";
+  position: absolute; top: -34px; left: 10px;
+  font-family: var(--fuente-titulo); font-size: 9rem; line-height: 1;
+  color: var(--verde-600); opacity: .12; pointer-events: none;
+}
+.tarjeta-animo blockquote {
+  position: relative; margin: 0; font-family: var(--fuente-titulo);
+  font-size: 1.18rem; line-height: 1.52; color: var(--verde-900);
+  font-style: italic; text-wrap: balance;
+}
+.tarjeta-animo blockquote::before { content: "«"; }
+.tarjeta-animo blockquote::after { content: "»"; }
+.tarjeta-animo figcaption {
+  margin-top: 12px; font-size: .82rem; color: var(--texto-suave);
+  padding-left: 2px;
+}
+.tarjeta-animo figcaption::before { content: "— "; }
+
+/* ── Secciones plegables ─────────────────────────────────────────────
+   Solo para material de referencia. Los recursos de ayuda nunca se pliegan:
+   esconder un teléfono tras un clic no es una decisión de espacio. */
+.plegable { padding: 0; }
+.plegable > summary {
+  cursor: pointer; padding: 18px 24px; font-family: var(--fuente-titulo);
+  font-size: 1.05rem; font-weight: 600; color: var(--marca-oscura);
+  list-style: none; display: flex; align-items: center; gap: 10px;
+}
+.plegable > summary::-webkit-details-marker { display: none; }
+.plegable > summary::before {
+  content: "▸"; color: var(--marca); font-size: .85em; transition: transform .18s;
+}
+.plegable[open] > summary::before { transform: rotate(90deg); }
+.plegable > summary:hover { color: var(--marca); }
+.plegable > *:not(summary) { padding-left: 24px; padding-right: 24px; }
+.plegable > *:last-child { padding-bottom: 20px; }
+
+/* Intro y panel de límites, algo más apretados. */
+.intro { padding: 36px 0 20px; }
+.intro p { margin-bottom: 10px; }
+.panel-limites { padding: 22px 24px; }
+.limites-rejilla { gap: 11px; }
+.limite { padding: 15px 16px; }
+.limite .cifra { font-size: 1.6rem; }
+.limite p { font-size: .85rem; margin-top: 6px; }
+.limites-cierre { margin-top: 16px; padding: 14px 16px; }
+
+/* ── Enlaces del pie ─────────────────────────────────────────────────
+   La app era un callejón: quien llegaba de fuera veía una cifra y no tenía
+   cómo llegar al estudio que la produce. */
+.pie-enlaces {
+  display: flex; flex-wrap: wrap; gap: 20px; margin-top: 16px;
+  padding-top: 16px; border-top: 1px solid var(--borde);
+}
+.pie-enlaces a {
+  color: var(--marca); text-decoration: none; font-weight: 500; font-size: .9rem;
+}
+.pie-enlaces a:hover { text-decoration: underline; }

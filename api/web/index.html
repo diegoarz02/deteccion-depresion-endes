@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gente como tú · Depresión en el Perú</title>
+<meta name="description" content="Mira cuánta gente parecida a ti dio positivo en el tamizaje de depresión de la última encuesta nacional de hogares del Perú.">
+<link rel="stylesheet" href="/estatico/fuentes.css">
+<link rel="stylesheet" href="/estatico/estilo.css">
+</head>
+<body>
+<a class="saltar" href="#formulario">Saltar al formulario</a>
+
+<header class="cabecera" id="cabecera">
+  <div class="envoltorio cabecera-fila">
+    <a class="marca" href="/">Gente como tú</a>
+    <nav id="nav-principal">
+      <a href="https://diegoarz02.github.io/deteccion-depresion-endes/">Boletín</a>
+      <a href="/docs">API</a>
+      <a href="#privacidad">Privacidad</a>
+      <a href="#ayuda">Ayuda</a>
+    </nav>
+    <button class="boton-menu" onclick="alternarMenu()" aria-label="Abrir el menú"
+            aria-expanded="false" aria-controls="nav-principal">☰</button>
+    <button class="boton-tema" onclick="alternarTema()" aria-label="Cambiar tema">◐</button>
+  </div>
+</header>
+
+<div id="despertando" class="despertando" hidden>
+  <span class="girando"></span>
+  El servidor estaba en reposo y está despertando. La primera carga puede tardar
+  cerca de un minuto; las siguientes son inmediatas.
+</div>
+
+<main class="envoltorio">
+
+  <section class="intro">
+    <h1>¿A cuánta gente como tú le pasa?</h1>
+    <p>Elige tu edad, tu sexo y dónde vives, y verás cuántas personas parecidas dieron
+    positivo en el tamizaje de depresión de la última encuesta nacional de hogares.</p>
+    <p class="encuadre">Son datos de grupos, no un diagnóstico personal. Nada de lo que
+    escribas se guarda.</p>
+  </section>
+
+  <div class="pasos" role="list">
+    <span role="listitem" class="paso activo" data-paso="1">1 · Perfil</span>
+    <span role="listitem" class="paso" data-paso="2">2 · Ubicación</span>
+    <span role="listitem" class="paso" data-paso="3">3 · Lo observado</span>
+    <span role="listitem" class="paso" data-paso="4">4 · Contexto</span>
+    <span role="listitem" class="paso" data-paso="5">5 · Mapa</span>
+    <span role="listitem" class="paso" data-paso="6">6 · Factores</span>
+    <span role="listitem" class="paso" data-paso="7">7 · Interpretación</span>
+    <span role="listitem" class="paso" data-paso="8">8 · Recursos</span>
+    <span role="listitem" class="paso" data-paso="9">9 · Hasta dónde llega</span>
+  </div>
+
+  <div class="disposicion">
+
+    <!-- ── Pasos 1 y 2: entrada ─────────────────────────────────── -->
+    <form id="formulario" class="panel" onsubmit="return false">
+      <h2>1 · Tu perfil</h2>
+      <p class="ayuda-seccion">Las definiciones son las de la encuesta. Lo que no aplique
+      o no sepas, déjalo sin marcar.</p>
+
+      <div class="fila-campos">
+        <div class="campo">
+          <label for="sexo">Sexo</label>
+          <select id="sexo"><option>Hombre</option><option>Mujer</option></select>
+        </div>
+        <div class="campo">
+          <label for="grupo_etario">Grupo etario</label>
+          <select id="grupo_etario">
+            <option>15-19</option><option>20-29</option>
+            <option selected>30-39</option><option>40-49</option>
+            <option>50-59</option><option>60+</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="edad">Edad</label>
+          <input type="number" id="edad" value="35" min="15" max="97">
+        </div>
+      </div>
+      <p class="pista">La prevalencia dibuja una U: es más alta en los extremos. La edad
+      exacta debe caer dentro del grupo elegido.</p>
+
+      <div class="campo">
+        <label for="nivel_educativo">Nivel educativo</label>
+        <select id="nivel_educativo">
+          <option>Primaria o menos</option>
+          <option selected>Secundaria</option>
+          <option>Superior</option>
+        </select>
+        <p class="pista">El modelo no incluye a quienes nunca asistieron a la escuela, un grupo donde la
+        prevalencia observada es más alta (15,9 %). Para ellas y ellos la estimación puede quedar por debajo.</p>
+      </div>
+
+      <fieldset class="campo">
+        <legend>Conductas y condiciones</legend>
+
+        <div class="interruptores">
+          <label class="interruptor"><input type="checkbox" id="consumo_frecuente_alcohol">
+            <span><strong>Bebe seguido</strong><em>12+ días al año</em></span></label>
+          <label class="interruptor"><input type="checkbox" id="consumo_problematico_alcohol">
+            <span><strong>Consumo problemático</strong><em>2+ criterios de abuso</em></span></label>
+          <label class="interruptor"><input type="checkbox" id="fuma_12m">
+            <span><strong>Fumó</strong><em>En el último año</em></span></label>
+          <label class="interruptor"><input type="checkbox" id="hipertension">
+            <span><strong>Hipertensión</strong><em>Diagnosticada</em></span></label>
+          <label class="interruptor"><input type="checkbox" id="diabetes">
+            <span><strong>Diabetes</strong><em>Diagnosticada</em></span></label>
+          <label class="interruptor"><input type="checkbox" id="obesidad">
+            <span><strong>Obesidad</strong><em>IMC ≥ 30</em></span></label>
+        </div>
+      </fieldset>
+
+      <h2 id="paso-ubicacion">2 · Dónde vives</h2>
+      <div class="campo">
+        <label for="departamento">Departamento</label>
+        <select id="departamento"><option value="">Cargando…</option></select>
+
+      </div>
+
+      <div class="fila-campos dos">
+        <div class="campo">
+          <label for="area">Área</label>
+          <select id="area"><option>Urbano</option><option>Rural</option></select>
+        </div>
+        <div class="campo">
+          <label for="region_natural">Región natural</label>
+          <select id="region_natural">
+            <option>Costa</option><option>Sierra</option><option>Selva</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="boton-principal" id="calcular" type="button">Calcular la estimación</button>
+      <p class="pista" id="aviso-form" role="status"></p>
+    </form>
+
+    <!-- ── Antes de calcular: un solo bloque, no cinco huecos ───────
+         Mostrar cinco secciones vacías con sus títulos hace que la página se
+         lea como un formulario a medio rellenar. Este bloque dice qué va a
+         aparecer y ocupa una fracción del espacio. -->
+    <div class="panel espera" id="espera">
+      <div class="espera-icono" aria-hidden="true">◔</div>
+      <h2>Lo que verás aquí</h2>
+      <ol class="espera-lista">
+        <li><strong>Cuánta gente como tú</strong> dio positivo en la encuesta, con su
+        margen de error.</li>
+        <li><strong>Cómo se compara</strong> con el promedio del país y con tu
+        departamento.</li>
+        <li><strong>Tu departamento en el mapa</strong>, resaltado entre los veinticinco.</li>
+        <li><strong>Qué características pesan más</strong> en la estimación del modelo.</li>
+        <li><strong>Una lectura en palabras</strong> de todo lo anterior.</li>
+      </ol>
+      <p class="espera-pie">Completa el perfil de la izquierda y pulsa el botón.</p>
+    </div>
+
+    <!-- ── Al calcular: se revela el resultado ──────────────────── -->
+    <div class="panel resultado" id="resultado" aria-live="polite" hidden>
+      <h2>3 · Lo que se observó en la encuesta</h2>
+      <div class="marcador">
+        <p class="observado-etiqueta">Dato observado en la ENDES 2025</p>
+        <div class="observado-cifra" id="observado">—</div>
+        <p class="observado-frase" id="observado-frase"></p>
+        <div class="rejilla-cien" id="rejilla-cien" role="img"
+             aria-label="Cuadrícula de cien puntos que representa a cien personas con este perfil"
+             hidden></div>
+        <p class="observado-detalle" id="observado-detalle"></p>
+        <p class="aviso-impreciso" id="aviso-impreciso" hidden></p>
+
+        <!-- La estimación del modelo se conserva, con menos jerarquía. No es
+             «tu probabilidad»: es lo que el modelo calcula para este perfil. -->
+        <div class="estimacion-modelo" id="bloque-modelo" hidden>
+          <p class="titulo-secundario">Estimación del modelo para este perfil</p>
+          <div class="estimacion-fila">
+            <span class="estimacion-valor" id="probabilidad">—</span>
+            <span class="categoria" id="categoria"></span>
+          </div>
+          <div class="barra"><div id="barra"></div></div>
+          <p class="incertidumbre" id="incertidumbre"></p>
+        </div>
+      </div>
+
+      <h3>4 · Cómo se compara</h3>
+      <div class="comparacion" id="comparacion"></div>
+
+      <h3>5 · Tu departamento en el mapa</h3>
+      <div class="lienzo-mapa"><svg id="mapa" viewBox="0 0 300 420" role="img"
+        aria-label="Mapa del Perú por departamentos, con el seleccionado resaltado"></svg></div>
+      <p class="leyenda-mapa" id="leyenda-mapa"></p>
+      <p class="pista nota-territorio">El mapa compara departamentos, que son grupos: que uno
+      tenga más prevalencia no dice que cada persona de allí la tenga (leer lo contrario es
+      la falacia ecológica). Los departamentos más altos también son más rurales y tienen
+      menos servicios, así que la altitud no se puede separar de eso con estos datos.</p>
+
+      <h3>6 · Qué se asocia con la estimación</h3>
+      <div id="factores"></div>
+
+      <h3>7 · Interpretación</h3>
+      <div id="interpretacion"></div>
+
+      <!-- El último bloque que alguien lee. En crisis no se muestra: una frase
+           de ánimo ahí se lee como restarle importancia a lo que acaba de decir. -->
+      <figure class="tarjeta-animo" id="tarjeta-animo" hidden>
+        <blockquote id="animo-texto"></blockquote>
+        <figcaption id="animo-fuente"></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- ── Los límites del modelo, con el peso que merecen ─────────── -->
+
+  <section id="ayuda" class="panel ancho">
+    <h2>8 · Dónde encontrar ayuda</h2>
+    <p>Estos servicios son gratuitos, atienden en todo el país y no requieren
+    derivación.</p>
+    <div class="recursos" id="recursos"></div>
+    <div class="aviso-legal">
+      <strong>Esto no es un diagnóstico.</strong> La herramienta estima prevalencia y
+      riesgo epidemiológico poblacional con fines académicos y de salud pública. No reemplaza la
+      evaluación de un profesional de salud mental. Si algo de lo que ves aquí te
+      preocupa, hablar con un profesional es el paso que sí puede evaluar tu situación.
+    </div>
+  </section>
+
+  <!-- El detalle técnico va al final del recorrido, no en mitad del
+       camino: quien quiera hacer la consulta la hace, y quien tenga
+       curiosidad por cuánto acierta el modelo la encuentra aquí. -->
+  <section class="panel-limites" id="limites" aria-labelledby="titulo-limites">
+    <h2 id="titulo-limites">Hasta dónde llega esto</h2>
+    <p>Un dato de encuesta dice mucho de un grupo y poco de una persona. Estas cuatro
+    cifras, sacadas del propio análisis, ayudan a ver hasta dónde llega lo que te muestro.</p>
+
+    <div class="limites-rejilla">
+      <div class="limite">
+        <div class="cifra">2 de cada 3</div>
+        <p>Si le presentas al modelo dos personas al azar, una con síntomas y otra sin ellos,
+        acierta cuál es cuál dos veces de cada tres. Es mejor que tirar una moneda, aunque
+        queda lejos de una prueba médica.</p>
+      </div>
+      <div class="limite">
+        <div class="cifra">85 de 100</div>
+        <p>De cada cien personas que el modelo marca con riesgo, unas ochenta y cinco no dan
+        positivo. Por eso la cifra ayuda a entender un grupo y no a evaluar a una
+        persona.</p>
+      </div>
+      <div class="limite">
+        <div class="cifra">93,8 %</div>
+        <p>Es lo que acertaría quien respondiera «nadie» a todo el mundo, y queda cuatro
+        puntos por encima del modelo. Cuando solo unas 6 o 7 de cada 100 personas dan positivo, acertar mucho es
+        fácil, así que ese número dice poco por sí solo.</p>
+      </div>
+      <div class="limite">
+        <div class="cifra">4 de 4</div>
+        <p>Pruebo cuatro familias de algoritmos distintas y las cuatro llegan a un
+        resultado parecido. Cuando cambiar de método casi no cambia nada, lo más probable
+        es que el límite esté en lo que la encuesta pregunta.</p>
+      </div>
+    </div>
+
+    <p class="limites-cierre">
+      <strong>Todo se midió a la vez.</strong> La encuesta es una foto: sexo, edad, hábitos,
+      condiciones de salud y síntomas se registraron en el mismo momento. Por eso lo que ves
+      son coincidencias entre grupos, no una secuencia ni una causa.
+    </p>
+
+    <p class="limites-cierre">
+      <strong>Y eso está bien.</strong> Lo que lleva a alguien a una depresión (una
+      pérdida, una racha mala, con quién cuenta, cómo llega a fin de mes) es difícil de
+      recoger en un cuestionario de hogares. Que estas variables no alcancen a explicarlo
+      habla de la complejidad del fenómeno más que de una falla del modelo. Sirve para lo que se hizo: ver en qué regiones y en qué
+      grupos se concentra, y decidir dónde hacen falta más psicólogos. Para saber cómo
+      estás tú, la conversación es con <a href="#ayuda">alguien que pueda escucharte</a>.
+    </p>
+  </section>
+
+  <details class="panel ancho plegable" id="privacidad">
+  <summary>Qué pasa con tus datos</summary>
+    <ul class="lista-limpia">
+      <li><strong>No se guarda nada.</strong> No hay base de datos. Lo que escribes se usa
+      para calcular y se descarta.</li>
+      <li><strong>No hay registro con datos personales.</strong> Los logs del servidor no
+      almacenan el contenido de las peticiones.</li>
+      <li><strong>No hay cuentas ni seguimiento.</strong> Ni cookies de analítica, ni
+      identificadores, ni terceros.</li>
+      <li><strong>El código es público.</strong> Cualquiera puede comprobar que esto es
+      cierto leyéndolo.</li>
+    </ul>
+  </details>
+</main>
+
+<footer>
+  <div class="envoltorio">
+    <p><strong>Fuente:</strong> Encuesta Demográfica y de Salud Familiar 2025, Instituto
+    Nacional de Estadística e Informática del Perú. Modelo logístico ajustado sobre 28 553
+    personas, con el diseño muestral complejo.</p>
+    <p>Proyecto de Diego Alonso Araujo Villegas · Escuela Profesional de Estadística ·
+    Facultad de Ciencias Matemáticas · Universidad Nacional Mayor de San Marcos.</p>
+    <p class="pie-enlaces">
+      <a href="https://diegoarz02.github.io/deteccion-depresion-endes/">Leer el boletín completo</a>
+      <a href="https://github.com/diegoarz02/deteccion-depresion-endes">Código y datos</a>
+      <a href="https://proyectos.inei.gob.pe/microdatos/">Microdatos del INEI</a>
+    </p>
+  </div>
+</footer>
+
+<script src="/estatico/app.js"></script>
+</body>
+</html>
