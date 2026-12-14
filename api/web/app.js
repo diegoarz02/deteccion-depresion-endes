@@ -297,8 +297,11 @@ function mostrarObservado(t) {
     + '</strong> entrevistadas en la ENDES 2025, esa proporción dio positivo al '
     + 'tamizaje PHQ-9.';
   dibujarCien(t.prevalencia);
-  detalle.textContent = 'Calculado sobre ' + t.n.toLocaleString('es-PE') + ' personas, de las '
-    + 'cuales ' + t.eventos + ' dieron positivo. Intervalo de confianza del 95 %: '
+  // La proporción está ponderada con los pesos de la encuesta; los conteos no. Si se
+  // muestran juntos sin decirlo, 96 de 1 303 (7,4 %) parece contradecir un 9,7 %.
+  detalle.textContent = 'Proporción ponderada con los pesos de la encuesta. En la muestra hay '
+    + t.n.toLocaleString('es-PE').replace(/,/g, ' ') + ' personas con este perfil, de las cuales '
+    + t.eventos + ' dieron positivo (conteos sin ponderar). Intervalo de confianza del 95 %: '
     + num(t.ic_inf, 1) + ' % a ' + num(t.ic_sup, 1) + ' %.';
 
   if (t.impreciso) {

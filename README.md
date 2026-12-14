@@ -312,6 +312,11 @@ evaluar sin depender de un proveedor externo.
   categoría no cambia ningún OR del modelo principal en más de 6,4 %, aunque sí influye en la OR sin
   ajustar de la altitud. Se mantiene el modelo con casos completos como principal y esta comparación como
   sensibilidad (decisión del 2026-11-12 en `docs/decisiones_metodologicas.md`).
+- **El OR del tabaco en el modelo completo (1,41) es una asociación condicionada a sus covariables**
+  (sexo, edad, educación, área, región natural, alcohol, hipertensión, diabetes y obesidad), no un
+  efecto causal identificado. Si alguna de ellas actuara como mediadora, el modelo estimaría otra
+  cantidad; el conjunto de ajuste por puerta trasera y el papel del IMC siguen pendientes en
+  `docs/decisiones_metodologicas.md`. El OR ajustado solo por sexo (Mantel-Haenszel) es 1,17.
 - **Confusión residual.** No se mide ingreso, lengua materna, seguro de salud ni distancia a un
   servicio.
 - **Región natural derivada** por altitud, no la clasificación oficial por distrito. Ajustar
